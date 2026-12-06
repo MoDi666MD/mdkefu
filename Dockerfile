@@ -1,6 +1,7 @@
 # MD云客服 —— 免费云平台（Render）部署镜像
 # 说明：构建时拉取已发布的源码包，安装依赖后以 Node 运行。
-FROM node:22-bookworm-slim
+# 使用完整版 node 镜像：better-sqlite3 若需现场编译，自带 python3/make/g++。
+FROM node:22-bookworm
 
 RUN apt-get update \
  && apt-get install -y --no-install-recommends ca-certificates curl unzip \
@@ -15,8 +16,8 @@ RUN curl -fsSL -o /tmp/src.zip https://aka.doubaocdn.com/s/mkFNCsVlYi \
  && cp -a /tmp/src/*/. /app/ \
  && rm -rf /tmp/src /tmp/src.zip
 
-# 安装生产依赖（better-sqlite3 自带预编译二进制，无需本地编译）
-RUN npm ci --omit=dev || npm install --omit=dev
+# 安装生产依赖（package-lock 为旧版，用 install 而不是 ci）
+RUN npm install --omit=dev --no-audit --no-fund
 
 ENV NODE_ENV=production \
     PORT=3000 \
