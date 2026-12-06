@@ -12,3 +12,7 @@ services:
         value: production
       - key: MD_DATA_DIR
         value: /app/data
+      - key: TURSO_DATABASE_URL
+        sync: false
+      - key: TURSO_AUTH_TOKEN
+        sync: false
